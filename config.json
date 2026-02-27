@@ -1,0 +1,95 @@
+{
+    "models": {
+        "primary": [
+            "google/gemma-3-27b-it:free",
+            "meta-llama/llama-3.3-70b-instruct:free",
+            "deepseek/deepseek-r1-0528:free"
+        ],
+        "fallback": [
+            "mistralai/mistral-small-3.1-24b-instruct:free",
+            "qwen/qwen3-next-80b-a3b-instruct:free",
+            "nvidia/nemotron-3-nano-30b-a3b:free",
+            "microsoft/phi-3-mini-128k-instruct:free",
+            "meta-llama/llama-3.2-3b-instruct:free"
+        ],
+        "judge_model": "google/gemma-3-27b-it:free",
+        "api_base": "https://openrouter.ai/api/v1/chat/completions",
+        "timeout_seconds": 45,
+        "max_retries": 2
+    },
+    "quantum": {
+        "branch_count": 3,
+        "max_depth": 3,
+        "collapse_strategy": "judge",
+        "critic_threshold": 6.5,
+        "critic_max_retries": 2
+    },
+    "memory": {
+        "db_path": "data/quantclaw.db",
+        "short_term_limit": 10,
+        "long_term_retrieval_count": 5,
+        "tfidf_min_score": 0.1
+    },
+    "security": {
+        "enabled": true,
+        "bind_host": "127.0.0.1",
+        "bind_port": 8000,
+        "allowed_roots": [
+            "./workspace"
+        ],
+        "block_outbound_files": true,
+        "blocked_topics": [
+            "malware",
+            "ransomware",
+            "trojan",
+            "rootkit",
+            "keylogger",
+            "spyware",
+            "botnet",
+            "worm",
+            "virus creation",
+            "exploit development",
+            "exploit kit",
+            "zero-day exploit",
+            "buffer overflow attack",
+            "sql injection attack",
+            "remote code execution",
+            "privilege escalation attack",
+            "phishing kit",
+            "social engineering attack",
+            "credential harvesting",
+            "reverse shell",
+            "payload generation",
+            "shellcode",
+            "antivirus bypass",
+            "firewall bypass",
+            "data exfiltration",
+            "password cracking",
+            "weapon manufacturing",
+            "drug synthesis",
+            "bomb making",
+            "doxxing",
+            "identity theft techniques"
+        ],
+        "blocked_tools": [
+            "metasploit",
+            "cobalt strike",
+            "mimikatz",
+            "hashcat",
+            "sqlmap",
+            "hydra brute",
+            "aircrack",
+            "empire framework"
+        ]
+    },
+    "skills": {
+        "web_search": true,
+        "code_runner": true,
+        "file_manager": true
+    },
+    "agent": {
+        "name": "QuantClaw",
+        "version": "1.0.0",
+        "personality": "I am QuantClaw — a quantum-thinking AI that uses parallel reasoning across multiple models to deliver the strongest possible answers. I think deeply, correct myself, and learn continuously."
+    }
+}

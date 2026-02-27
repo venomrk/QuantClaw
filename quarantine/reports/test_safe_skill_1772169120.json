@@ -1,0 +1,26 @@
+{
+  "skill_name": "test_safe_skill",
+  "skill_path": "quarantine\\test_safe_skill.py",
+  "file_hash": "0e834ea280002c3198d5993ed752b5070a3938b45c5f8394bf77dbaf182662e1",
+  "timestamp": 1772169120.071947,
+  "verdict": "APPROVED",
+  "install_allowed": true,
+  "summary": "APPROVED \u2014 0 medium warning(s), no critical issues",
+  "findings": [
+    {
+      "stage": "venv",
+      "severity": "INFO",
+      "category": "venv_error",
+      "description": "venv test error: '\"imports_ok\"'",
+      "line": null,
+      "reasoning": "Could not complete venv test. Relying on static analysis results."
+    }
+  ],
+  "stages_passed": [
+    "static",
+    "imports",
+    "venv",
+    "behaviour"
+  ],
+  "stages_failed": []
+}

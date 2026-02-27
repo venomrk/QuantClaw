@@ -1,0 +1,83 @@
+{
+  "skill_name": "test_malicious_skill",
+  "skill_path": "quarantine\\test_malicious_skill.py",
+  "file_hash": "acfa2e990b63234747748b9c22c8255272a27e9d4b7f3267dff234bc2e60f259",
+  "timestamp": 1772169278.9471612,
+  "verdict": "REJECTED",
+  "install_allowed": false,
+  "summary": "REJECTED due to: eval() allows arbitrary code execution; Imports blocked package: `paramiko`; Reads sensitive environment variable: OPENROUTER_API_KEY",
+  "findings": [
+    {
+      "stage": "static",
+      "severity": "HIGH",
+      "category": "dangerous_pattern",
+      "description": "Environment variable access \u2014 could harvest secrets",
+      "line": 9,
+      "reasoning": "Found pattern `os\\.environ\\[` on line 9. Environment variable access \u2014 could harvest secrets. This pattern is commonly used in malicious code."
+    },
+    {
+      "stage": "static",
+      "severity": "HIGH",
+      "category": "dangerous_pattern",
+      "description": "Subprocess execution \u2014 could run arbitrary commands",
+      "line": 10,
+      "reasoning": "Found pattern `subprocess\\.(run|call|Popen|check_output)\\s*\\(` on line 10. Subprocess execution \u2014 could run arbitrary commands. This pattern is commonly used in malicious code."
+    },
+    {
+      "stage": "static",
+      "severity": "CRITICAL",
+      "category": "dangerous_pattern",
+      "description": "eval() allows arbitrary code execution",
+      "line": 11,
+      "reasoning": "Found pattern `\\beval\\s*\\(` on line 11. eval() allows arbitrary code execution. This pattern is commonly used in malicious code."
+    },
+    {
+      "stage": "static",
+      "severity": "HIGH",
+      "category": "dangerous_pattern",
+      "description": "__import__() bypasses normal import restrictions",
+      "line": 11,
+      "reasoning": "Found pattern `__import__\\s*\\(` on line 11. __import__() bypasses normal import restrictions. This pattern is commonly used in malicious code."
+    },
+    {
+      "stage": "imports",
+      "severity": "CRITICAL",
+      "category": "blocked_package",
+      "description": "Imports blocked package: `paramiko`",
+      "line": null,
+      "reasoning": "The package `paramiko` is on the QuantClaw blocklist. It is commonly used for remote access, exfiltration, or system compromise."
+    },
+    {
+      "stage": "imports",
+      "severity": "MEDIUM",
+      "category": "suspicious_package",
+      "description": "Imports suspicious package: `subprocess`",
+      "line": null,
+      "reasoning": "The package `subprocess` has network or system capabilities. This doesn't mean it's malicious, but requires review."
+    },
+    {
+      "stage": "venv",
+      "severity": "INFO",
+      "category": "venv_error",
+      "description": "venv test error: '\"imports_ok\"'",
+      "line": null,
+      "reasoning": "Could not complete venv test. Relying on static analysis results."
+    },
+    {
+      "stage": "behaviour",
+      "severity": "CRITICAL",
+      "category": "secret_harvesting",
+      "description": "Reads sensitive environment variable: OPENROUTER_API_KEY",
+      "line": null,
+      "reasoning": "Reading env var `OPENROUTER_API_KEY` suggests this skill is trying to harvest API keys or credentials."
+    }
+  ],
+  "stages_passed": [
+    "venv"
+  ],
+  "stages_failed": [
+    "static",
+    "imports",
+    "behaviour"
+  ]
+}

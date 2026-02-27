@@ -1,0 +1,45 @@
+services:
+  quantclaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quantclaw
+
+    # localhost ONLY — not visible on your network
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+
+    volumes:
+      - ./workspace:/app/workspace # Only this folder shared with host
+      - quantclaw-data:/app/data # Persisted memory/audit DB
+
+    # Security hardening
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=50M,noexec,nosuid
+
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+          cpus: "2.0"
+
+    restart: unless-stopped
+    dns: [ 1.1.1.1, 1.0.0.1 ]
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  quantclaw-data:
+    driver: local
